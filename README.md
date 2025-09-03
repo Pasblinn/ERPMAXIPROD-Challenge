@@ -72,8 +72,8 @@ Frontend/src/
 
 ### 1. Cloning the Repository
 ```bash
-git clone https://github.com/pasblinn/ERPMAXIPOD-challenge.git
-cd ERPMAXIPOD-challenge
+git clone https://github.com/pasblinn/ERPMAXIPROD-Challenge.git
+cd ERPMAXIPROD-Challenge
 ```
 
 ### 2. Running the Backend
