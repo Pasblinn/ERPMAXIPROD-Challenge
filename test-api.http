@@ -1,0 +1,78 @@
+### ARQUIVO DE TESTE DA API
+### Use uma extensão como REST Client no VS Code para executar estes testes
+
+@baseUrl = http://localhost:5000/api
+
+### 1. Criar primeira pessoa (adulto)
+POST {{baseUrl}}/persons
+Content-Type: application/json
+
+{
+  "name": "João Silva",
+  "age": 30
+}
+
+### 2. Criar segunda pessoa (menor de idade)
+POST {{baseUrl}}/persons
+Content-Type: application/json
+
+{
+  "name": "Maria Santos",
+  "age": 16
+}
+
+### 3. Listar todas as pessoas
+GET {{baseUrl}}/persons
+
+### 4. Criar transação de receita para adulto (deve funcionar)
+POST {{baseUrl}}/transactions
+Content-Type: application/json
+
+{
+  "description": "Salário mensal",
+  "amount": 3000.00,
+  "type": 1,
+  "personId": 1
+}
+
+### 5. Criar transação de despesa para adulto
+POST {{baseUrl}}/transactions
+Content-Type: application/json
+
+{
+  "description": "Compra supermercado",
+  "amount": 250.50,
+  "type": 0,
+  "personId": 1
+}
+
+### 6. Tentar criar receita para menor (deve falhar)
+POST {{baseUrl}}/transactions
+Content-Type: application/json
+
+{
+  "description": "Mesada",
+  "amount": 100.00,
+  "type": 1,
+  "personId": 2
+}
+
+### 7. Criar despesa para menor (deve funcionar)
+POST {{baseUrl}}/transactions
+Content-Type: application/json
+
+{
+  "description": "Lanche escola",
+  "amount": 15.00,
+  "type": 0,
+  "personId": 2
+}
+
+### 8. Listar todas as transações
+GET {{baseUrl}}/transactions
+
+### 9. Obter relatório financeiro geral
+GET {{baseUrl}}/reports/general
+
+### 10. Deletar pessoa (deve remover também suas transações)
+DELETE {{baseUrl}}/persons/2
